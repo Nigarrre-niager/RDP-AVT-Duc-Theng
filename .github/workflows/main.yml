@@ -1,0 +1,50 @@
+name: Windows 11 VPS with Tailscale
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-vps:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Duc Theng Gaming
+        # Bước này hiển thị thông tin tác giả trong log của Actions
+        run: |
+          Write-Host "================================================"
+          Write-Host "  Code được chia sẻ bởi: Duc Theng Gaming"
+          Write-Host "================================================"
+        shell: powershell
+
+      - name: 📝 Lệnh API Tailscale Nâng cao (CHỈ THAM KHẢO/KHÔNG CHẠY)
+        run: |
+          # Các lệnh này KHÔNG ĐƯỢC CHẠY TRÊN WINDOWS RUNNER MÀ KHÔNG CÓ CẤU HÌNH PHÙ HỢP
+          # Chúng chỉ được thêm vào đây để tham khảo và nghiên cứu.
+
+          # === LỆNH TẠO KHÓA TRÊN RUNNER LINUX/MAC ===
+          # go run ./cmd/get-authkey/main.go -tags tag:development
+          # go run tailscale.com/cmd/get-authkey@latest -reusable -tags tag:development
+          # go run tailscale.com/cmd/get-authkey@latest -tags tag:development
+
+          # === THIẾT LẬP OAUTH TRƯỚC KHI CHẠY CÁC LỆNH TRÊN ===
+          # export TS_API_CLIENT_ID=<clientID> TS_API_CLIENT_SECRET=<secret>
+          
+          # === LỆNH CHẠY TAILSCALE KHÁC (CẦN ACCESS TOKEN/SECRET) ===
+          # tailscale up --auth-key='${OAUTH_CLIENT_SECRET}?ephemeral=false&preauthorized=true' --advertise-tags=tag:ci
+          # tailscale up --auth-key=${OAUTH_CLIENT_SECRET} --advertise-tags=tag:ci
+          
+          # === LỆNH CURL API (CẦN ACCESS TOKEN/SECRET) ===
+          # curl -H "Authorization: Bearer $ACCESS_TOKEN" "https://api.tailscale.com/api/v2/tailnet/-/devices"
+          # curl -u $ACCESS_TOKEN: "https://api.tailscale.com/api/v2/tailnet/example.com/devices"
+          # curl -u $ACCESS_TOKEN: "https://api.tailscale.com/api/v2/tailnet/-/devices"
+          # curl -d "client_id=${OAUTH_CLIENT_ID}" -d "client_secret=${OAUTH_CLIENT_SECRET}" "https://api.tailscale.com/api/v2/oauth/token"
+          
+          # === CẤU HÌNH TAILSCALE API/GO CODE ===
+          # (Các đoạn code Go và JSON tagOwners không thể chạy trực tiếp tại đây)
+        shell: powershell
+        
+      - name: 🔐 Thiết lập Mật khẩu RDP (Remote Desktop)
+        # Thiết lập mật khẩu cho người dùng mặc định
+        run: |
+          net user runneradmin ${{ secrets.RDP_PASSWORD }}
+        shell: powershell
